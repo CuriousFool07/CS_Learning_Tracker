@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CS Learning Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <span class="logo-icon">⟨/⟩</span>
+    <span class="logo-text">CS Tracker</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" class="nav-link active" data-page="dashboard">
+      <span class="nav-icon">◈</span> Dashboard
+    </a></li>
+    <li><a href="#" class="nav-link" data-page="weeks">
+      <span class="nav-icon">◫</span> Weekly Plan
+    </a></li>
+    <li><a href="#" class="nav-link" data-page="history">
+      <span class="nav-icon">◷</span> History
+    </a></li>
+    <li><a href="#" class="nav-link" data-page="monthly">
+      <span class="nav-icon">◉</span> Monthly Stats
+    </a></li>
+  </ul>
+  <div class="sidebar-footer">
+    <span id="current-date-display"></span>
+  </div>
+</nav>
+
+<!-- ═══════════ MAIN CONTENT ═══════════ -->
+<main class="main-content">
+
+  <!-- ── HAMBURGER (mobile) ── -->
+  <button class="hamburger" id="hamburger">☰</button>
+
+  <!-- ════ PAGE: DASHBOARD ════ -->
+  <section class="page active" id="page-dashboard">
+    <header class="page-header">
+      <h1>Dashboard</h1>
+      <p class="page-subtitle">Your current week at a glance</p>
+    </header>
+
+    <div class="stats-row" id="dashboard-stats">
+      <div class="stat-card" id="stat-total">
+        <div class="stat-num">—</div>
+        <div class="stat-label">Total Tasks</div>
+      </div>
+    
+      <div class="stat-card green" id="stat-done">
+        <div class="stat-num">—</div>
+        <div class="stat-label">Completed</div>
+      </div>
+    
+      <div class="stat-card yellow" id="stat-partial">
+        <div class="stat-num">—</div>
+        <div class="stat-label">Partial</div>
+      </div>
+    
+      <div class="stat-card red" id="stat-missed">
+        <div class="stat-num">—</div>
+        <div class="stat-label">Not Done</div>
+      </div>
+    
+      <div class="stat-card purple" id="stat-streak">
+        <div class="stat-num">—</div>
+        <div class="stat-label">Study Streak</div>
+      </div>
+    </div>
+    <div class="dashboard-grid">
+      <div class="card progress-card">
+        <div class="card-title">Weekly Progress</div>
+        <div class="big-progress-wrap">
+          <div class="big-progress-bar">
+            <div class="big-progress-fill" id="week-progress-fill" style="width:0%"></div>
+          </div>
+          <div class="big-progress-label" id="week-progress-label">0%</div>
+        </div>
+        <div class="week-label-display" id="dash-week-label">No week selected</div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="card-title">Task Breakdown</div>
+        <canvas id="donut-chart" width="200" height="200"></canvas>
+        <div class="chart-legend" id="chart-legend"></div>
+      </div>
+    </div>
+
+    <div class="card today-card">
+      <div class="card-title" id="today-day-label">Today's Tasks</div>
+      <div id="today-tasks-list" class="task-mini-list">
+        <div class="empty-msg">No current week found. Create one in Weekly Plan.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ PAGE: WEEKLY PLAN ════ -->
+  <section class="page" id="page-weeks">
+    <header class="page-header">
+      <h1>Weekly Plan</h1>
+      <p class="page-subtitle">Plan your week, track every day</p>
+    </header>
+
+    <!-- Week selector + create -->
+    <div class="week-toolbar">
+      <select id="week-select" class="select-input">
+        <option value="">— Select a week —</option>
+      </select>
+      <button class="btn btn-primary" id="btn-new-week">+ New Week</button>
+    </div>
+
+    <!-- New week form (hidden by default) -->
+    <div class="card form-card" id="new-week-form" style="display:none">
+      <div class="card-title">Create New Week</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Week Label</label>
+          <input type="text" id="week-label" class="text-input" placeholder="e.g. Week 1 – May 2026" />
+        </div>
+        <div class="form-group">
+          <label>Start Date (Monday)</label>
+          <input type="date" id="week-start" class="text-input" />
+        </div>
+        <div class="form-group">
+          <label>End Date (Sunday)</label>
+          <input type="date" id="week-end" class="text-input" />
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="btn-save-week">Save Week</button>
+        <button class="btn btn-ghost" id="btn-cancel-week">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Weekly view (days grid) -->
+    <div id="weekly-view" style="display:none">
+      <div class="week-header-bar">
+        <span id="active-week-label" class="week-title-tag"></span>
+        <div class="week-progress-mini">
+          <div class="mini-bar"><div class="mini-fill" id="week-mini-fill"></div></div>
+          <span id="week-mini-pct">0%</span>
+        </div>
+        <button class="btn btn-danger-ghost" id="btn-delete-week">Delete Week</button>
+      </div>
+
+      <div class="days-grid" id="days-grid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ PAGE: HISTORY ════ -->
+  <section class="page" id="page-history">
+    <header class="page-header">
+      <h1>History</h1>
+      <p class="page-subtitle">Review any past week</p>
+    </header>
+
+    <div class="week-toolbar">
+      <select id="history-week-select" class="select-input">
+        <option value="">— Choose a week —</option>
+      </select>
+    </div>
+
+    <div id="history-view"></div>
+  </section>
+
+  <!-- ════ PAGE: MONTHLY STATS ════ -->
+  <section class="page" id="page-monthly">
+    <header class="page-header">
+      <h1>Monthly Stats</h1>
+      <p class="page-subtitle">Your big-picture progress</p>
+    </header>
+
+    <div class="month-toolbar">
+      <select id="month-select" class="select-input">
+        <option value="1">January</option><option value="2">February</option>
+        <option value="3">March</option><option value="4">April</option>
+        <option value="5">May</option><option value="6">June</option>
+        <option value="7">July</option><option value="8">August</option>
+        <option value="9">September</option><option value="10">October</option>
+        <option value="11">November</option><option value="12">December</option>
+      </select>
+      <input type="number" id="year-input" class="text-input year-input" value="2026" min="2020" max="2099"/>
+      <button class="btn btn-primary" id="btn-load-monthly">Load</button>
+    </div>
+
+    <div class="stats-row" id="monthly-stats" style="display:none">
+      <div class="stat-card" id="m-stat-total">
+        <div class="stat-num">—</div>
+        <div class="stat-label">Total Tasks</div>
+      </div>
+      <div class="stat-card green" id="m-stat-done">
+        <div class="stat-num">—</div>
+        <div class="stat-label">Completed</div>
+      </div>
+      <div class="stat-card yellow" id="m-stat-partial">
+        <div class="stat-num">—</div>
+        <div class="stat-label">Partial</div>
+      </div>
+      <div class="stat-card red" id="m-stat-missed">
+        <div class="stat-num">—</div>
+        <div class="stat-label">Missed</div>
+      </div>
+    </div>
+
+    <div class="card" id="monthly-progress-card" style="display:none">
+      <div class="card-title">Completion Rate</div>
+      <div class="big-progress-wrap">
+        <div class="big-progress-bar">
+          <div class="big-progress-fill" id="month-progress-fill" style="width:0%"></div>
+        </div>
+        <div class="big-progress-label" id="month-progress-label">0%</div>
+      </div>
+      <canvas id="monthly-bar-chart" height="120"></canvas>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══════════ MODAL: Add Task ═══════════ -->
+<div class="modal-overlay" id="task-modal" style="display:none">
+  <div class="modal">
+    <div class="modal-header">
+      <span id="modal-day-title">Add Task</span>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <div class="form-group">
+      <label>Task Title *</label>
+      <input type="text" id="task-title" class="text-input" placeholder="e.g. Solve 3 DSA problems" />
+    </div>
+    <div class="form-group">
+      <label>Description (optional)</label>
+      <input type="text" id="task-desc" class="text-input" placeholder="Extra notes..." />
+    </div>
+    <div class="form-group">
+      <label>Category</label>
+      <select id="task-category" class="select-input">
+        <option value="DSA">DSA Practice</option>
+        <option value="BACKEND">Backend Dev</option>
+        <option value="CS_FUNDAMENTALS">CS Fundamentals</option>
+        <option value="PROJECT">Project Work</option>
+        <option value="OTHER">Other</option>
+      </select>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" id="btn-save-task">Add Task</button>
+      <button class="btn btn-ghost" id="btn-cancel-task">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ TOAST ═══════════ -->
+<div class="toast" id="toast"></div>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
