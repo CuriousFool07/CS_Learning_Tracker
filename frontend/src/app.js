@@ -2,7 +2,7 @@
 //  app.js  —  CS Learning Tracker  (Plain JS, ES Modules)
 // ═══════════════════════════════════════════════════════════
 
-const BASE = 'http://localhost:8080/api';
+const BASE = 'https://cs-learning-tracker.onrender.com/api';
 
 // ── API helpers ───────────────────────────────────────────
 
