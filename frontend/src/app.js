@@ -614,3 +614,10 @@ document.getElementById('current-date-display').textContent =
 // ── Boot ──────────────────────────────────────────────────
 
 showPage('dashboard');
+
+// --- Service Worker Registration-----------------
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js')
+    .then(() => console.log('SW registered'));
+}
