@@ -106,7 +106,7 @@ async function loadDashboard() {
     const el = document.getElementById(id);
     if (el) {
       const num = el.querySelector('.stat-num');
-      if (num) num.textContent = value;
+      if (num) num.innerHTML = value;
     }
   }
 
