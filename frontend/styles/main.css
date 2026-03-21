@@ -824,3 +824,14 @@ body {
   .stats-row { grid-template-columns: 1fr 1fr; }
   .days-grid { grid-template-columns: 1fr; }
 }
+
+@keyframes flame {
+  0%   { transform: scale(1);   opacity: 1; }
+  50%  { transform: scale(1.2); opacity: 0.8; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+.streak-fire {
+  display: inline-block;
+  animation: flame 1s infinite;
+}

@@ -114,7 +114,7 @@ async function loadDashboard() {
   setStat('stat-done', progress.completed);
   setStat('stat-partial', progress.partiallyDone);
   setStat('stat-missed', progress.notDone);
-  setStat('stat-streak', streak + " 🔥");
+  setStat('stat-streak', `${streak} <span class="streak-fire">🔥</span>`);
 
     // Progress bar
     const pct = progress.completionPercentage;
@@ -553,35 +553,20 @@ document.getElementById('btn-load-monthly').addEventListener('click', async () =
 });
 
 function drawMonthlyBar(prog) {
-  const canvas = document.getElementById('monthly-bar-chart');
-  const ctx    = canvas.getContext('2d');
-  canvas.width = canvas.offsetWidth || 600;
-  const W = canvas.width, H = 120;
-  canvas.height = H;
-  ctx.clearRect(0, 0, W, H);
+  const ctx = document.getElementById('monthly-bar-chart');
 
-  const data   = [prog.completed, prog.partiallyDone, prog.notDone];
-  const colors = ['#06d6a0', '#ffd166', '#ef476f'];
-  const labels = ['Completed', 'Partial', 'Not Done'];
-  const maxV   = Math.max(...data, 1);
-  const bw     = 60, gap = 40;
-  const startX = (W - (data.length * (bw + gap) - gap)) / 2;
-
-  data.forEach((v, i) => {
-    const x = startX + i * (bw + gap);
-    const h = (v / maxV) * (H - 30);
-    const y = H - h - 20;
-    ctx.fillStyle = colors[i];
-    ctx.beginPath();
-    ctx.roundRect(x, y, bw, h, [4, 4, 0, 0]);
-    ctx.fill();
-    ctx.fillStyle = '#e2e8f0';
-    ctx.font      = 'bold 13px Space Mono, monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText(v, x + bw / 2, y - 6);
-    ctx.fillStyle = '#7a8499';
-    ctx.font      = '11px DM Sans, sans-serif';
-    ctx.fillText(labels[i], x + bw / 2, H - 4);
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Completed', 'Partial', 'Missed'],
+      datasets: [{
+        label: 'Tasks',
+        data: [prog.completed, prog.partiallyDone, prog.notDone],
+      }]
+    },
+    options: {
+      responsive: true,
+    }
   });
 }
 
